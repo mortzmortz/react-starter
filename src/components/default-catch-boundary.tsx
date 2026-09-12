@@ -1,3 +1,4 @@
+import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 import {
   ErrorComponent,
   Link,
@@ -6,13 +7,19 @@ import {
   useRouter,
   type ErrorComponentProps,
 } from '@tanstack/react-router';
+import { useEffect } from 'react';
 
-export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
+export function DefaultCatchBoundary({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
+  const queryErrorResetBoundary = useQueryErrorResetBoundary();
   const isRoot = useMatch({
     strict: false,
     select: state => state.id === rootRouteId,
   });
+
+  useEffect(() => {
+    queryErrorResetBoundary.reset();
+  }, [queryErrorResetBoundary]);
 
   console.error('DefaultCatchBoundary Error:', error);
 
@@ -22,7 +29,9 @@ export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
       <div className="flex flex-wrap items-center gap-2">
         <button
           onClick={() => {
-            router.invalidate();
+            queryErrorResetBoundary.reset();
+            reset();
+            void router.invalidate();
           }}
           className={`rounded bg-gray-600 px-2 py-1 font-extrabold text-white uppercase dark:bg-gray-700`}
         >

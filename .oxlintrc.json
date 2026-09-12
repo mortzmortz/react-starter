@@ -1,0 +1,72 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
+  "plugins": ["typescript", "react", "import", "unicorn", "oxc"],
+  "ignorePatterns": [
+    "node_modules/**",
+    "coverage/**",
+    "dist/**",
+    "playwright-report/**",
+    "src/routeTree.gen.ts"
+  ],
+  "env": {
+    "browser": true,
+    "node": true
+  },
+  "rules": {
+    "import/no-duplicates": ["warn", { "preferInline": true }],
+    "typescript/no-unused-vars": [
+      "warn",
+      {
+        "args": "after-used",
+        "argsIgnorePattern": "^_",
+        "ignoreRestSiblings": true,
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "typescript/consistent-type-imports": [
+      "warn",
+      {
+        "prefer": "type-imports",
+        "disallowTypeAnnotations": true,
+        "fixStyle": "inline-type-imports"
+      }
+    ],
+    "typescript/no-floating-promises": ["warn", { "ignoreVoid": true }],
+    "typescript/no-misused-promises": [
+      "warn",
+      { "checksVoidReturn": { "attributes": false } }
+    ],
+    "typescript/await-thenable": "warn",
+    "typescript/no-misused-spread": "warn",
+    "typescript/no-redundant-type-constituents": "warn",
+    "typescript/prefer-optional-chain": "warn",
+    "typescript/prefer-nullish-coalescing": [
+      "warn",
+      {
+        "ignorePrimitives": {
+          "string": true,
+          "number": true,
+          "boolean": true
+        }
+      }
+    ],
+    "typescript/prefer-string-starts-ends-with": "warn",
+    "typescript/prefer-find": "warn",
+    "typescript/no-unnecessary-condition": [
+      "off",
+      { "allowConstantLoopConditions": "always" }
+    ],
+    "typescript/no-unnecessary-type-conversion": "warn",
+    "typescript/no-useless-default-assignment": "warn",
+    "typescript/dot-notation": "warn",
+    "react/jsx-key": "warn",
+    "react/exhaustive-deps": "warn",
+    "react/no-array-index-key": "warn",
+    "react/no-danger": "warn",
+    "oxc/const-comparisons": "off"
+  }
+}

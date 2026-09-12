@@ -18,7 +18,7 @@ export const Route = createFileRoute('/about')({
   component: About,
   loader: ({ context }) => {
     // Kick off loading as early as possible!
-    context.queryClient.prefetchQuery(deferredQueryOptions());
+    void context.queryClient.query(deferredQueryOptions()).catch(() => {});
   },
 });
 
